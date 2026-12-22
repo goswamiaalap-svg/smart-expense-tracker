@@ -1,6 +1,6 @@
 # EXPLAIN.md — Architecture & Interview Guide
 
-This guide explains how **Ledgerly (Smart Expense Tracker)** works internally, why each decision was made, and 15 likely interview questions with clear answers.
+This guide explains how **Smart Expense Tracker** works internally, why each decision was made, and 15 likely interview questions with clear answers.
 
 ---
 

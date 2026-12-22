@@ -16,7 +16,7 @@ export default function LandingPage() {
               className="inline-block h-3 w-3 rounded-[2px] bg-cobalt"
               aria-hidden="true"
             />
-            Ledgerly
+            Smart Expense Tracker
           </Link>
 
           <nav aria-label="Account navigation" className="flex items-center gap-3">

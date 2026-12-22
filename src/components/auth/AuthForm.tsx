@@ -192,7 +192,7 @@ export function AuthForm({ mode, nextPath }: AuthFormProps) {
           </>
         ) : (
           <>
-            New to Ledgerly?{" "}
+            New to Smart Expense Tracker?{" "}
             <Link
               href="/register"
               className="font-semibold text-ink underline underline-offset-4 hover:opacity-75"

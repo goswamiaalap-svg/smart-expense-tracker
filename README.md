@@ -1,4 +1,4 @@
-# Ledgerly — Smart Expense Tracker
+# Smart Expense Tracker
 
 A minimal, high-contrast personal finance web app built with an **editorial Swiss design system** (`#F4F0E6` ivory, `#1C1C1A` charcoal, `#C6F432` acid green, `#1F45C7` cobalt balance panel, `Inter Tight` + `tabular-nums` currency formatting).
 

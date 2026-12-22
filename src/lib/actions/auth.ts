@@ -10,10 +10,47 @@ export interface AuthActionState {
   fieldErrors?: Record<string, string>;
 }
 
+const ALLOWED_NEXT_PATHS = new Set([
+  "/dashboard",
+  "/transactions",
+  "/budget",
+  "/reports",
+]);
+
 function getSafeNextPath(raw: FormDataEntryValue | null): string {
   if (typeof raw !== "string") return "/dashboard";
-  if (!raw.startsWith("/") || raw.startsWith("//")) return "/dashboard";
-  return raw;
+  return ALLOWED_NEXT_PATHS.has(raw) ? raw : "/dashboard";
+}
+
+function getFriendlyLoginError(message: string): string {
+  const lower = message.toLowerCase();
+  if (lower.includes("invalid login credentials")) {
+    return "Incorrect email or password.";
+  }
+  if (lower.includes("email not confirmed")) {
+    return "Please confirm your email address before signing in.";
+  }
+  if (lower.includes("rate limit") || lower.includes("too many requests")) {
+    return "Too many login attempts. Please wait a moment and try again.";
+  }
+  return "Could not sign you in right now. Please check your details and try again.";
+}
+
+function getFriendlyRegisterError(message: string): string {
+  const lower = message.toLowerCase();
+  if (lower.includes("already registered") || lower.includes("already exists")) {
+    return "An account with this email already exists. Try signing in instead.";
+  }
+  if (lower.includes("password")) {
+    return "Please choose a stronger password (at least 6 characters).";
+  }
+  if (lower.includes("invalid email") || lower.includes("email address")) {
+    return "Please enter a valid email address.";
+  }
+  if (lower.includes("rate limit") || lower.includes("too many requests")) {
+    return "Too many signup attempts. Please wait a moment and try again.";
+  }
+  return "Could not create your account right now. Please try again.";
 }
 
 export async function loginAction(
@@ -45,10 +82,7 @@ export async function loginAction(
 
   if (error) {
     return {
-      error:
-        error.message === "Invalid login credentials"
-          ? "Incorrect email or password."
-          : error.message,
+      error: getFriendlyLoginError(error.message),
     };
   }
 
@@ -86,7 +120,7 @@ export async function registerAction(
   });
 
   if (error) {
-    return { error: error.message };
+    return { error: getFriendlyRegisterError(error.message) };
   }
 
   // With email confirmation disabled in Supabase, signUp returns an active session.

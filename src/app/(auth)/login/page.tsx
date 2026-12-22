@@ -20,7 +20,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
               className="inline-block h-3 w-3 rounded-[2px] bg-cobalt"
               aria-hidden="true"
             />
-            Ledgerly
+            Smart Expense Tracker
           </Link>
           <Link
             href="/"

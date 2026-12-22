@@ -18,7 +18,7 @@ const interTight = Inter_Tight({
 });
 
 export const metadata: Metadata = {
-  title: "Ledgerly — Smart Expense Tracker",
+  title: "Smart Expense Tracker",
   description:
     "Track income, expenses, monthly budgets, and reports with editorial clarity.",
 };

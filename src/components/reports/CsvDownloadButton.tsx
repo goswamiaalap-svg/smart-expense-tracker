@@ -23,13 +23,16 @@ export function CsvDownloadButton({ month, rows }: CsvDownloadButtonProps) {
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement("a");
     anchor.href = url;
-    anchor.download = `ledgerly-${month}.csv`;
+    anchor.download = `smart-expense-tracker-${month}.csv`;
     document.body.appendChild(anchor);
     anchor.click();
     document.body.removeChild(anchor);
     URL.revokeObjectURL(url);
 
-    showToast(`Exported ${rows.length} rows to ledgerly-${month}.csv.`, "success");
+    showToast(
+      `Exported ${rows.length} rows to smart-expense-tracker-${month}.csv.`,
+      "success"
+    );
   }
 
   return (
