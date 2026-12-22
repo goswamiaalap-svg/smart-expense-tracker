@@ -1,26 +1,73 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Editorial Swiss Palette */
+  --color-ivory: #F4F0E6;
+  --color-ivory-muted: #EAE5D8;
+  --color-ink: #1C1C1A;
+  --color-ink-muted: #57554E;
+  --color-rule: #D6D0C2;
+  --color-rule-strong: #1C1C1A;
+  --color-acid: #C6F432;
+  --color-acid-hover: #B7E425;
+  --color-cobalt: #1F45C7;
+  --color-cobalt-muted: #3A5DD1;
+  --color-paper: #FFFFFF;
+
+  /* Semantic Status (WCAG-safe on ivory) */
+  --color-safe: #1D6F42;
+  --color-safe-bg: #E4F0E8;
+  --color-warn: #9A5B00;
+  --color-warn-bg: #F6ECDC;
+  --color-danger: #B42318;
+  --color-danger-bg: #F7E4E2;
+
+  /* Typography */
+  --font-display: var(--font-inter-tight), "Inter Tight", system-ui, sans-serif;
+  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
+
+  /* Restrained Swiss Radii */
+  --radius-panel: 0.25rem;
+  --radius-control: 0.25rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.03em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  /* Honour user reduced-motion preference globally */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.tabular-nums-money {
+  font-variant-numeric: tabular-nums lining-nums;
 }
